@@ -1,0 +1,109 @@
+<!doctype html><html lang="en-US"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:;base-uri 'none'"><title>Opening Day • Coffee Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153e37;background:radial-gradient(ellipse at center,#fffdf6,#f4e6cd);font:550 clamp(15px,1.32vw,72px)/1.42 system-ui,'PingFang TC',sans-serif}header,nav,footer{display:flex;align-items:center;gap:.6em}header{position:absolute;top:2vh;left:3%;right:3%;justify-content:space-between;z-index:1}strong{font:700 1.42em Georgia}button,select,textarea{font:inherit;color:inherit}button,select{padding:.42em .85em;border:0;background:#fffaf0;border-radius:2em;cursor:pointer}button:hover,button.on{color:#fff4d5;background:#1a483d}button.go{background:#ad421d;color:white}#stage{height:77vh;margin:10vh auto 0;touch-action:none;cursor:grab}canvas{display:block}footer{position:absolute;bottom:2.1vh;left:3%;right:3%;justify-content:center;flex-wrap:wrap}#info{position:absolute;top:14vh;left:3.5%;pointer-events:none;max-width:21vw}h1{margin:.1em 0;font-size:2.02em;line-height:1.18}#txt{white-space:pre-line;margin-top:.6em;font-size:1.04em;color:#923c1b}#clock{font-variant-numeric:tabular-nums}body.close #stage{width:75%;margin-left:25%}body.close #info{top:26vh}dialog{width:min(89vw,62em);border:none;background:#fffaf1;border-radius:1em;color:inherit;padding:1.7em 2.2em}dialog::backdrop{background:#152f27aa}textarea{display:block;width:100%;height:6.2em;background:#fffef8;border:1px solid #b5b095;padding:.6em;margin:.5em 0 .8em;resize:vertical;font-size:.93em}dialog button{background:#eae3d2}p{margin:.6em 0}#note{font-size:1.15em;color:#984219;margin-top:.6em}#details{font-variant-numeric:tabular-nums}#details p{display:flex;justify-content:space-between;border-bottom:1px solid #e4d8bd;padding:.22em;margin:0}#details b{font-size:1.28em}#result{width:35em}small{color:#537264}#flag{font-weight:700;font-size:.9em}#title{overflow-wrap:anywhere}#origin{font-size:.91em}#hint{position:absolute;right:3%;top:12%;font-size:.84em}body.close #hint{display:none}#speed{width:7em} @media(max-width:900px){header,nav{flex-wrap:wrap;gap:.2em}header{font-size:.8em}footer{font-size:.84em}#stage,body.close #stage{width:100%;margin:19vh 0 0;height:56vh}#info,body.close #info{top:12%;max-width:96%;font-size:.78em}h1{display:inline;font-size:1.34em}#txt{display:inline}#hint{display:none}#info br{display:none}dialog{padding:1em}#flag{margin-right:.6em}}
+body{font:550 clamp(14px,1.13vw,44px)/1.4 "Avenir Next",Arial,sans-serif;background:#f6efde;color:#173831}
+header{top:2.5vh;padding-bottom:2vh;border-bottom:1px solid #cfc9b3}
+button,select{font-weight:650;border-radius:.45em;background:#eae3cd;padding:.55em .84em}
+button.go,button.on{background:#075842;color:#fffdf3}
+button:hover,button.go:hover{background:#f6c454;color:#19352e}
+#brand{font-weight:normal;font-style:italic}#clock{font:bold 1.04em Menlo,monospace}
+#stage{height:76vh;margin-top:10vh}footer{bottom:3vh;width:94%;border-top:1px solid #d1cbb9;padding-top:1.6vh;justify-content:flex-end}#origin{margin-right:auto;font-size:1em;white-space:pre-wrap}
+#flag,#hint,small{color:#336351;font-weight:700}#info{top:15vh;max-width:19vw}
+h1{font:italic 2.16em Georgia,serif}#txt{font-size:1.06em;color:#304e43}#speed{width:5em}
+dialog{padding:1.4em 1.85em;width:min(88vw,64em);border-radius:.72em;max-height:84vh}
+dialog::backdrop{background:#112c26a1}textarea{font:500 .94em/1.38 Menlo,monospace;resize:none;border-radius:.36em;height:8.8em}
+.cols,.numbers{display:grid;grid-template-columns:1fr 1fr;gap:1.7em}.numbers{gap:.5em;margin:.75em 0}.numbers div{background:#efe9d8;padding:.72em .9em;border-radius:.35em}.numbers b{display:block;font-size:1.6em}
+#note{font-size:1em;min-height:1.55em}#details p:last-child{color:#fff;background:#075842;padding:.6em .75em;margin:.35em 0;border-radius:.4em}
+#result{width:38em}#plan{font-weight:700;color:#12543e}
+#lab{width:54em}#lab input{width:5em}#lab label{display:inline-grid;margin:.28em .9em .28em 0;gap:.2em}input{font:inherit;padding:.42em;border:1px solid #b2b5a3;background:#fffef5;color:inherit}summary{cursor:pointer;margin:.5em 0}table{width:100%;border-collapse:collapse}td{border-bottom:1px solid #cfc9b3;padding:.27em}td:last-child{text-align:right}#trial{min-height:6.5em;margin-top:.7em}#verdict{display:block;font-weight:700;color:#135a43}#hint{top:13vh}.tag{font-size:.87em;text-transform:uppercase;letter-spacing:.1em;color:#7d451d;font-weight:700}.pull{float:right}dialog button{margin-right:.36em}#guidance{color:#824420}#hint button{background:transparent;border:1px solid #aea487}
+@media(max-width:980px){header{flex-wrap:wrap}#stage{margin-top:18vh;height:58vh}#info{top:15vh;max-width:80vw}footer{font-size:.84em}#origin{width:100%}.cols{grid-template-columns:1fr}#hint{display:none}textarea{height:5em}body.close #stage{margin-top:18vh;height:57vh}body.close #info{top:16vh}#txt{display:block}}
+#lab:has(#adjust[open]){max-height:94vh;width: min(94vw,64em);font-size:.93em;padding:1.2em 2em}#lab:has(#adjust[open]) h1{font-size:1.7em;margin:.15em 0}#adjust summary{cursor:pointer;color:#096341}#shuffle{display:flex;align-items:center;gap:.8em}#shuffle label{margin:.2em 0}#shuffle #seed{width:9em}#shuffle #sample{margin-left:auto;font-variant-numeric:tabular-nums;background:#e9efe5;border-radius:.4em;padding:.35em .8em;min-width:24em}#sample div{display:flex;justify-content:space-between}#sample b{font-size:.8em;color:#396d5d}#lab:has(#adjust[open]) p{margin:.55em 0}#lab:has(#adjust[open]) .numbers div{padding:.4em .9em}#lab:has(#adjust[open]) .numbers{margin:.35em 0}#lab #roll{background:#ffd563;margin-top:1.35em}#lab #roll:hover{background:#e9b448}@media(max-width:880px){#shuffle{flex-wrap:wrap}#shuffle #sample{margin:0;width:100%}}</style><body class="clean">
+<header><strong id="brand"></strong><nav><button id="build">Build</button><button id="manager">Manager</button><button id="one">Guest 1</button><button id="two">Guest 2</button><button id="open" class="go">Open shop</button><button id="report">Day report</button><button id="labBtn">Price lab</button></nav><span id="clock"></span></header>
+<div id="stage"></div><div id="info"><span id="flag"></span><h1 id="title"></h1><div id="txt"></div></div><small id="hint">Drag to rotate · Scroll to zoom</small>
+<footer><span id="origin"></span><button id="pause">Pause</button><button id="home">Overview</button><button id="reset">Replay</button><label>Speed <select id="speed"><option>30</option><option>120</option><option selected>600</option><option>1200</option></select> ×</label></footer>
+<dialog id="popup"><button class="pull" onclick="this.parentNode.close()">Close</button><span class="tag">Day 01　 /　 Before opening</span><h1>Who’s running the shop?</h1><p id="plan"></p>
+<div class="cols"><div><b>1　Give your AI the brief</b><p>Paste just this into a new chat. Keep the guest list private.</p><textarea id="briefbox" readonly aria-label="Opening brief"></textarea><button id="copy">Copy brief</button></div><div><b>2　Bring back its plan</b><p>Copy the entire reply, including both curly braces.</p><textarea id="answer" aria-label="Manager reply" placeholder="Paste the JSON here"></textarea><button id="use" class="go">Apply plan</button></div></div>
+<div id="note" role="status"></div><hr><button id="keep">Use video plan</button> Replay the exact decision in the episode. No AI needed.</dialog>
+<dialog id="result"><small id="by"></small><h1>Day one</h1><div id="details"></div><button id="back" class="go" onclick="this.parentNode.close()">Back to shop</button><button onclick="this.parentNode.close();openLab()">Price lab</button><details><summary>All guest outcomes</summary><table><tbody id="log"></tbody></table></details></dialog>
+<dialog id="lab"><button id="exitlab" class="pull" onclick="this.parentNode.close()">Close</button><span class="tag">Replay　 /　 Day one</span><h1>What would you charge?</h1>
+<div id="labbase"></div><p><label>Americano <select id="price"></select></label><button id="pair">Try two guests</button><button id="day" class="go">Run full day</button></p>
+<details id="adjust"><summary>Traffic and costs</summary><section id="shuffle"><label>Guest seed<input id="seed" type="number" value="785585447" min="0" max="4294967295"></label><button id="roll">New crowd</button><label>Traffic %<input type="number" id="crowd" min="25" max="175" value="100"></label><div id="sample"></div></section><details id="costs"><summary>Store expenses</summary><label>Rent + utilities $<input type="number" id="fixed" min="0" max="3000" value="134"></label><label>Cashier $/hr<input type="number" id="wage" min="1" max="100" value="20"></label><label>Barista $/hr<input type="number" id="bar" min="1" max="100" value="21"></label></details></details>
+<div id="trial" aria-live="polite"></div><button id="watch">Watch Guest 2 at this price</button><button id="defaults">Reset test</button><p><small>Traffic settings apply to Run full day only. Guest replays and Try two guests use the original pair.</small></p></dialog>
+<script>/*inputs*/
+/*logic*/
+window.initialPlan=simulate(response,guests)
+</script><script>/*scene*/</script>
+<script>
+const $=id=>document.getElementById(id),money=n=>'$'+(n/100).toFixed(2)
+let store=initialPlan,source=mine?'New AI plan':'Video plan',mode='home',run=false,u=0,time=0,prev=0
+$('brand').textContent=shopName+'  /  Café';$('briefbox').value=brief
+function info(k,h,m){$('flag').textContent=k;$('title').textContent=h;$('txt').textContent=m}
+function apply(d,label){
+ const check=simulate(d,guests)
+ store=check;source=label;Shop.bind([store]);$('popup').close();start('home')
+}
+$('manager').onclick=()=>{run=false;showPlan();$('note').textContent='';$('popup').showModal()}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(brief);$('note').textContent='Copied. Paste into a fresh AI chat.'}catch{$('briefbox').select();$('note').textContent='Press Command+C or Ctrl+C to copy.'}}
+$('use').onclick=()=>{try{apply(JSON.parse($('answer').value.trim().replace(/^```(?:json)?/i,'').replace(/```$/,'')),'Your plan')}catch{$('note').textContent='Plan not applied. Check the JSON, price increments, stock and shift.'}}
+$('keep').onclick=()=>apply(original,'Video plan')
+function report(){run=false;$('by').textContent=source+'   /   Excludes setup, owner pay and taxes'
+ $('details').innerHTML=[['Arrivals   ·   '+guests.length+'',store.served+' orders'],['Sales',money(store.revenue)],['Supplies and waste',money(store.cogs+store.waste)],['Wages',money(store.labor)],['Rent and utilities',money(store.fixed)],['Card fees',money(store.fees)],['Operating profit',money(store.profit)]].map(([l,r])=>'<p>'+l+'<b>'+r+'</b></p>').join('');$('log').innerHTML=store.orders.map(o=>'<tr><td>'+o.id+'</td><td>'+items[o.item]+(o.add?' + pastry':'')+'</td><td>'+(o.amount?money(o.amount):o.reason)+'</td></tr>').join('');$('result').showModal()}
+$('report').onclick=report
+function start(k){mode=k;u=0;time=0;prev=0;run=k!=='home';Shop.resetView();document.body.className='clean'+(['one','two'].includes(k)?' close':'')
+ $('title').textContent='';$('origin').textContent=source+'   ·   Americano '+money(store.d.americano)+'   ·   Trays   '+store.d.trays+'   ·   '+(store.d.helper?store.d.helper+':00 extra shift':'No extra shift')
+ for(let id of ['one','two','home','build','open'])$(id).classList.toggle('on',k===id)
+ if(k==='home')info('DAY 01    /    $10,000 ','Ready to open',store.d.reason||'Check the plan before opening.')
+}
+for(const id of ['open','one','two','home','build'])$(id).onclick=()=>start(id)
+$('pause').onclick=()=>{if(mode==='home')start('open');else run=!run};$('reset').onclick=()=>start(mode)
+function lerp(t,keys){for(let i=1;i<keys.length;i++){let [a,b]=keys[i-1],[c,d]=keys[i];if(t<=c)return b+(d-b)*(t-a)/(c-a)}return keys.at(-1)[1]}
+function paint(){
+ let focus=null;window.buildStep=6
+ if(mode==='build'){let k=Math.min(5,Math.floor(u/2.4));window.buildStep=k+1;info('BUILD   /   0'+(k+1),['Floor','Walls','Counter','Seats','Menu','Staff'][k],'Three.js');if(u>=14.4)run=false}
+ if(mode==='one'||mode==='two'){
+ focus=mode==='one'?1:2;const o=store.orders[focus-1],a=o.arrival
+ const keys=o.amount?[[0,a],[3,o.start],[6,o.pay],[10,Math.min(o.pay+16,o.ready)],[13,o.ready],[17,o.exit-.05]]:[[0,a],[3,a+6],[6,a+9],[8,a+12],[12,o.exit-.02]]
+ time=lerp(u,keys);let h=o.amount?(u<3?'Walk in':u<6?'Pay':u<10?'Head to pickup':u<13?'Wait':'Pick up'):(u<3?'Walk in':u<6?'Check price':u<8?'Turn around':'Walk out')
+ if(u>=keys.at(-1)[0])run=false
+ info('GUEST 0'+focus+'   /   REPLAY',h,'Americano   '+money(store.d.americano)+'\nBudget   '+money(o.budget)+(u>=5?'\n'+(o.amount?'Paid   '+money(o.amount):o.reason):''))
+ }
+ if(mode==='open'){let n=store.orders.filter(o=>o.amount&&o.pay<=time).length;info('DAY 01    /    LIVE SIM',n+' orders','Guests   '+store.orders.filter(o=>o.arrival<=time).length+'');if(time>=29700){run=false;if(!$('result').open){mode='home';report()}}}
+ $('clock').textContent=new Date((8*3600+time)*1000).toISOString().slice(11,19)
+ $('pause').textContent=run?'Pause':'Play';Shop.draw(time,0,0,focus)
+}
+let saved=null
+function showPlan(){const d=store.d;$('plan').textContent=source+'   /   Americano '+money(d.americano)+'    ·    '+d.trays+' trays    ·    '+(d.helper?'Extra shift at '+d.helper+':00':'No extra shift')}
+function restore(){if(saved){store=saved[0];source=saved[1];Shop.bind([store]);saved=null;start('home')}}
+for(const k of ['one','two','manager','build','open','home','report','labBtn'])$(k).addEventListener('click',restore,true)
+$('price').innerHTML=[400,425,450,475,500,525,550].map(n=>'<option value="'+n+'">'+money(n)+'</option>').join('')
+function visitors(){
+ const seed=+$('seed').value,volume=+$('crowd').value
+ return seed===785585447&&volume===100?guests:traffic(seed,.9*volume/100)
+}
+function sampleCrowd(){
+ const rows=$('sample')
+ if(['seed','crowd'].some(k=>!$(k).value||!$(k).checkValidity())){rows.textContent='Check seed and traffic.';return}
+ const g=visitors()
+ const stamp=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0')
+ rows.innerHTML='<b>'+g.length+' guests　 /　 Arrival · Drink · Budget · Max wait</b>'+g.slice(0,2).map(x=>'<div><span>8:'+String(Math.floor(x.arrival/60)).padStart(2,'0')+':'+String(x.arrival%60).padStart(2,'0')+'</span><span>'+['Espresso','Americano','Latte'][x.item]+'</span><span>'+money(x.budget)+'</span><span>'+stamp(x.patience)+'</span></div>').join('')
+}
+$('roll').onclick=()=>{const ar=new Uint32Array(1);do{crypto.getRandomValues(ar)}while(ar[0]===+$('seed').value);$('seed').value=ar[0];$('lab').oninput()}
+function resetLab(){$('seed').value=785585447;$('price').value=store.d.americano;for(const k of ['fixed','wage','bar'])$(k).value=base[k]/100;$('crowd').value=100;sampleCrowd();$('trial').textContent='Start with the first two customers or run the whole day.'}
+function openLab(){restore();run=false;resetLab();$('labbase').textContent=source+'   /   Current price '+money(store.d.americano)+'   ·   Day profit '+money(store.profit);$('lab').showModal()}
+$('labBtn').onclick=openLab;$('defaults').onclick=resetLab
+$('lab').oninput=()=>{sampleCrowd();$('trial').textContent='Run again to see the change.'}
+function labrun(pair){
+ const d={...store.d,americano:+$('price').value},p={...base}
+ for(const k of ['crowd','fixed','wage','bar']){if(!$(k).value||!$(k).checkValidity())return $('trial').textContent='Check the traffic and cost ranges.';if(k!=='crowd')p[k]=Math.round(+$(k).value*100)}
+ if(!$('seed').value||!$('seed').checkValidity())return $('trial').textContent='Enter a whole seed from 0 to 4294967295.'
+ const g=pair?guests.slice(0,2):visitors()
+ const r=simulate(d,g,undefined,p),change=r.profit-store.profit
+ const fields=pair?r.orders.map(o=>['Guest 0'+o.id+'   /   Budget '+money(o.budget),o.amount?money(o.amount):o.reason]):[['Orders   /   '+g.length+' guests',r.served],['Operating profit',money(r.profit)]]
+ $('trial').innerHTML='<div class="numbers">'+fields.map(([a,b])=>'<div>'+a+'<b>'+b+'</b></div>').join('')+'</div><span id="verdict">'+(pair?'First two original guests   /   Sales before costs   '+money(r.revenue):'Profit vs. current plan   '+(change>=0?'+':'−')+money(Math.abs(change)))+'</span>'
+}
+$('pair').onclick=()=>labrun(true);$('day').onclick=()=>labrun(false)
+$('watch').onclick=()=>{saved=[store,source];$('lab').close();store=simulate({...store.d,americano:+$('price').value},guests);source='Price test';Shop.bind([store]);start('two')}
+
+function tick(ms){let dt=prev?Math.min(.1,(ms-prev)/1000):0;prev=ms;if(run){u+=dt;if(mode==='open')time=Math.min(29700,time+dt*Number($('speed').value))}paint();requestAnimationFrame(tick)}
+start('home');requestAnimationFrame(tick);if(document.body.dataset.lab)openLab()
+</script></body></html>

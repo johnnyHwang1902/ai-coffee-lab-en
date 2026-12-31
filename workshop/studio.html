@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Coffee Lab • Local tools</title><style>
+body{color:#173831;background:#f6efde;margin:5vh 8vw;font:500 1.33vw/1.45 "Avenir Next",sans-serif}header,nav{display:flex;align-items:center;justify-content:space-between}header{border-bottom:2px solid #cdcbb8;padding-bottom:1em}header b{font-size:1.3em}small{letter-spacing:.1em;color:#176448;text-transform:uppercase;font-weight:bold}h1{font:italic 2.5em Georgia;margin:.46em 0}
+main{display:grid;grid-template-columns:1fr 1fr;gap:4vw}textarea,pre,input{font:1.13vw/1.45 Menlo,monospace;border:1px solid #b7b79f;background:#fffef8;color:#16392f;box-sizing:border-box;padding:.9em;border-radius:.5em;width:100%;margin:.6em 0}pre,textarea{height:37vh;white-space:pre-wrap;overflow:auto}pre{background:#153831;color:#faf9db}button,a{font:inherit;font-weight:650;border:none;border-radius:.36em;padding:.55em .9em;cursor:pointer;color:#153831;background:#e8e2c9;text-decoration:none}button:hover,a:hover{background:#f5c653;color:#153831}.go{background:#08593f;color:white}button:disabled{opacity:.5}aside{font:1.15vw/1.6 Menlo,monospace;white-space:pre-wrap}#name{width:12em}#guide{font-size:1.3vw;line-height:1.65;padding:1.3em}#alert{color:#964522}
+</style><header><b>Coffee Lab　 /　 Local tools</b><nav><button id="b">Build a copy</button>　<button id="m">Ask Codex</button></nav></header>
+<section id="build"><h1>Make it your own</h1><main><div><small>build-prompt.txt</small><pre id="guide"></pre></div><div><small>shop.json　 /　 name</small><p>Change the sign and build a second shop. The original cafe.html stays intact.</p><input id="name" value="HaoLau" maxlength="12"> <button class="go" id="run">Run build</button><aside id="status">node build.mjs</aside><br><a id="preview" href="my-cafe.html" hidden>Open my-cafe.html ↗</a></div></main></section>
+<section id="ai" hidden><h1>Ask the manager</h1><main><div><small>Opening brief　 /　 Day one</small><textarea id="prompt" placeholder="Paste the brief from Manager here"></textarea><button id="send" class="go">Send to Codex</button>　Uses your Codex allowance</div><div><small>Codex CLI　 /　 New session</small><pre id="out">Waiting for the brief.</pre><button id="copy" disabled>Copy reply</button></div></main><p id="alert">Runs node manager.mjs --ask with your local login. Only the fixed brief is sent. No guest list.</p></section>
+<script>
+const el=id=>document.getElementById(id)
+el('m').onclick=()=>{el('build').hidden=true;el('ai').hidden=false}
+el('b').onclick=()=>{el('build').hidden=false;el('ai').hidden=true}
+fetch('/build-prompt.txt').then(r=>r.text()).then(t=>el('guide').textContent=t)
+async function action(btn,url,body,target){
+ el(btn).disabled=true;el(target).textContent=url==='ask'?'Reading the brief…':'Building…'
+ try{const r=await fetch('/'+url,{method:'POST',headers:{'X-Coffee':'ACCESS_KEY'},body});el(target).textContent=await r.text()
+ if(r.ok){if(btn==='run')el('preview').hidden=false;else el('copy').disabled=false}
+ }catch{el(target).textContent='Check the local server. Verify the folder before retrying.'}finally{el(btn).disabled=false}
+}
+el('send').onclick=()=>action('send','ask',el('prompt').value,'out')
+el('run').onclick=()=>action('run','build',el('name').value,'status')
+el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('out').textContent);el('copy').textContent='Copied'}catch{const r=document.createRange(),s=getSelection();r.selectNodeContents(el('out'));s.removeAllRanges();s.addRange(r);el('copy').textContent='Selected • Press Ctrl+C or ⌘C'}}
+</script></html>
