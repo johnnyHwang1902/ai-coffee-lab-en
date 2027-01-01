@@ -1,5 +1,9 @@
 # Can you beat my AI coffee shop manager?
 
+**Dark Roast Tech · Opening day at Dark Roast**
+
+Just watching? Imagine your second customer walks out over a $5 Americano. Would you lower the price for everyone? You can try both prices in Price lab. Renaming the shop is optional.
+
 **Take over one shop for opening day.** Your goal is to beat $505.46 in operating profit with the same 247 simulated visitors. You start with $10,000 in working cash. The shop is already built.
 
 ### Start here

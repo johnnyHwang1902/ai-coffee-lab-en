@@ -13,7 +13,7 @@ export default function room(g){
  box(sign,brass,0,0,0,3.18,1.69,.1,.045);
  box(sign,ink,0,0,.025,3.1,1.61,.1,.05);
  print(sign,0,-.235,.08,2.94,.95,(c,w,h)=>{
- c.textAlign='center';c.fillStyle='#fff0cb';c.font='bold 221px Georgia,serif';c.fillText(window.shopName,w/2,192);
+ c.textAlign='center';c.fillStyle='#fff0cb';c.font='bold 221px Georgia,serif';const name=window.shopName,size=Math.min(221,Math.floor(221*w*.93/c.measureText(name).width));c.font='bold '+size+'px Georgia,serif';c.fillText(name,w/2,192-.34*(221-size),w*.93);
  c.fillStyle='#edb365';c.font='bold 58px Arial';c.fillText('C  O  F  F  E  E',w/2,292)});
  curve(sign,cream,[[-.26,.42,.1],[-.19,.25,.1],[0,.19,.1],[.18,.25,.1],[.24,.42,.1],[-.26,.42,.1]],.022);
  ring(sign,cream,.25,.35,.103,.083,.019,false);box(sign,brass,0,.14,.1,.59,.034,.04,.013);

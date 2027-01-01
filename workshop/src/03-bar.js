@@ -67,7 +67,7 @@ export default function bar(g){
  box(a,nut,0,.969,0,6.01,.105,1.04,.037);
  box(a,0xffedd1,0,1.057,0,6.11,.134,1.134,.051);
  box(a,ink,0,.56,.54,1.73,.478,.062,.025);
- print(a,0,.56,.574,1.68,.4,(c,w,h)=>{c.font='bold 149px Georgia';c.fillStyle='#fff6d9';c.textAlign='center';c.fillText(window.shopName,w/2,h*.72)});
+ print(a,0,.56,.574,1.68,.4,(c,w,h)=>{c.font='bold 149px Georgia';c.fillStyle='#fff6d9';c.textAlign='center';const name=window.shopName,size=Math.min(149,Math.floor(149*w*.93/c.measureText(name).width));c.font='bold '+size+'px Georgia,serif';c.fillText(name,w/2,h*.72-.34*(149-size),w*.93)});
  machine(group(g,-.92,1.125,-.55));
  let grinder=group(g,-1.856,1.125,-.48);
  box(grinder,dark,0,.227,0,.3,.448,.38,.036);cyl(grinder,nut,0,.606,0,.172,.315,.098);

@@ -13,7 +13,7 @@ export default function floor(g,day,index){
    }
  }
  box(g,brass,0,-.25,3.796,2.45,.29,.045,.02);
- print(g,0,-.25,3.821,2.38,.275,(c,w,h)=>{c.fillStyle='#40281d';c.font='bold 67px Georgia';c.textAlign='center';c.fillText('H A O L A U    •    0 '+(index+1),w/2,h*.7)});
+ print(g,0,-.25,3.821,2.38,.275,(c,w,h)=>{c.fillStyle='#40281d';c.font='bold 67px Georgia';c.textAlign='center';c.fillText(window.shopName.toUpperCase()+'   •   0'+(index+1),w/2,h*.7,w*.92)});
  for(let i=-4;i<=4;i+=1)shade(g,i,-.53,.25,4,11,.24);
  for(let i=-3;i<4;i++)shade(g,.2,-.529,i,13,3,.15);
 }
